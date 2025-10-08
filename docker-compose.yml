@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - VECTOR_DB_PATH=/app/data/vector_db
+      - LOG_FILE=/app/logs/app.log
+    restart: unless-stopped
